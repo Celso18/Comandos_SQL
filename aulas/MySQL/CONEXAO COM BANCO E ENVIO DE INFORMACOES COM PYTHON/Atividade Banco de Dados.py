@@ -1,4 +1,3 @@
-import getpass
 import os
 from pathlib import Path
 
@@ -36,10 +35,13 @@ ALUNOS = [
 
 def criar_conexao():
     usuario = os.getenv("MYSQL_USER", "alunos_app")
-    senha = getpass.getpass(f"Senha do MySQL para {usuario}: ")
+    senha = os.getenv("MYSQL_PASSWORD")
 
     if not senha:
-        raise ValueError("A senha do MySQL não pode ficar vazia.")
+        raise ValueError(
+            "Configure MYSQL_PASSWORD em Run > Edit Configurations > "
+            "Environment variables."
+        )
 
     url = URL.create(
         drivername="mysql+pymysql",
